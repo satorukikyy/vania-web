@@ -9,14 +9,14 @@ const messages = [
   'Jangan lupa minum air ya.',
   'Vanya, kamu keren banget hari ini.',
   'Sabar, sebentar lagi ketemu.',
-  'Rizky lagi mikirin kamu nih.',
+  'Adit lagi mikirin kamu nih.',
   'Ini website dibuat penuh sayang.',
   'Udah makan? Jangan skip makan.',
 ]
 
 function VanyaChar() {
   return (
-    <svg width="68" height="90" viewBox="-34 -52 68 90" style={{ overflow: 'visible' }}>
+    <svg width="60" height="80" className="sm:w-[68px] sm:h-[90px]" viewBox="-34 -52 68 90" style={{ overflow: 'visible' }}>
       {/* Shadow */}
       <ellipse cx="0" cy="37" rx="16" ry="4" fill="rgba(0,0,0,0.07)" />
 
@@ -99,7 +99,7 @@ export default function FloatingPal() {
   }, [open])
 
   return (
-    <div className="fixed bottom-5 right-4 z-40 flex flex-col items-end gap-2 select-none">
+    <div className="fixed bottom-4 right-3 sm:bottom-5 sm:right-4 z-40 flex flex-col items-end gap-2 select-none" style={{ scale: 'var(--pal-scale, 1)' }}>
       {/* Speech bubble */}
       <AnimatePresence>
         {open && (
@@ -108,7 +108,7 @@ export default function FloatingPal() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.9 }}
             transition={{ type: 'spring', stiffness: 200, damping: 18 }}
-            className="glass-card rounded-2xl px-4 py-3 max-w-[175px] relative"
+            className="glass-card rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3 max-w-[155px] sm:max-w-[175px] relative"
             style={{ boxShadow: '0 4px 20px rgba(255,77,141,0.18)' }}
           >
             <AnimatePresence mode="wait">

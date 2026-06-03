@@ -45,7 +45,7 @@ export default function WhyILikeYou() {
             Kenapa Kamu
           </h2>
           <p className="text-sm font-medium mb-12 max-w-sm mx-auto leading-relaxed" style={{ color: '#8B3252', opacity: 0.75 }}>
-            Yang Rizky tulis, pas lagi jujur.
+            Yang Adit tulis, pas lagi jujur.
           </p>
         </motion.div>
 

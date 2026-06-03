@@ -98,7 +98,7 @@ export default function MiniGame() {
   const getMessage = () => {
     if (score >= 30) return 'Oke, kamu serius main ini 😮'
     if (score >= 20) return 'Lumayan jago juga ternyata.'
-    if (score >= 10) return 'Cukup. Rizky juga nggak nyangka bisa segitu.'
+    if (score >= 10) return 'Cukup. Adit juga nggak nyangka bisa segitu.'
     if (score >= 5) return 'Masih bisa lebih.'
     return 'Santai, itu memang susah.'
   }
@@ -144,10 +144,11 @@ export default function MiniGame() {
         <div
           className="relative rounded-2xl overflow-hidden glass-card mx-auto"
           style={{
-            height: 380,
+            height: 'min(380px, 60vh)',
             width: '100%',
             cursor: 'default',
             userSelect: 'none',
+            touchAction: 'none',
             boxShadow: '0 8px 40px rgba(255,77,141,0.12)',
           }}
         >

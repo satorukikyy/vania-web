@@ -7,10 +7,12 @@ export default function HeroSection() {
   const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 })
 
   useEffect(() => {
+    const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches
+    if (isTouch) return
     const handler = (e: MouseEvent) => {
       setMousePos({ x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight })
     }
-    window.addEventListener('mousemove', handler)
+    window.addEventListener('mousemove', handler, { passive: true })
     return () => window.removeEventListener('mousemove', handler)
   }, [])
 
@@ -84,7 +86,7 @@ export default function HeroSection() {
           className="text-base md:text-lg font-medium mb-6 max-w-md leading-relaxed"
           style={{ color: '#8B3252', opacity: 0.82 }}
         >
-          Rizky bikin ini khusus buat kamu. Karena beberapa hal lebih gampang diungkapin lewat sesuatu yang bisa kamu buka kapan saja.
+          Adit bikin ini khusus buat kamu. Karena beberapa hal lebih gampang diungkapin lewat sesuatu yang bisa kamu buka kapan saja.
         </motion.p>
 
         {/* Stats row */}

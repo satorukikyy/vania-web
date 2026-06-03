@@ -14,7 +14,7 @@ const photos = [
 export default function Gallery() {
   return (
     <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg, #FFF5F7 0%, #FFE4EC 100%)' }}>
-      <div className="max-w-4xl mx-auto text-center">
+      <div className="max-w-4xl mx-auto text-center overflow-visible">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -30,11 +30,11 @@ export default function Gallery() {
             Hal-hal yang disimpan, bukan dilupakan.
           </p>
           <p className="text-xs font-medium mb-12" style={{ color: '#C2185B', opacity: 0.45 }}>
-            💡 Foto akan ditambahkan oleh Rizky
+            💡 Foto akan ditambahkan oleh Adit
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-5 md:gap-7">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-10" style={{ overflow: 'visible' }}>
           {photos.map((photo, i) => (
             <motion.div
               key={photo.id}

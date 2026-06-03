@@ -16,7 +16,7 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'Untuk Vanya — Dari Rizky dengan Cinta 💕',
+  title: 'Untuk Vanya — Dari Adit dengan Cinta 💕',
   description: 'Karena 314km itu gak ada artinya kalau hatinya udah di sini.',
   openGraph: {
     title: 'Untuk Vanya 💕',

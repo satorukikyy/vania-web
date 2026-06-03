@@ -90,7 +90,7 @@ export default function LoveLetter() {
                 className="text-xs font-semibold tracking-widest uppercase mb-8"
                 style={{ color: '#E91E8C', opacity: 0.5 }}
               >
-                Untuk Vanya · dari Rizky
+                Untuk Vanya · dari Adit
               </p>
 
               <div
@@ -116,7 +116,7 @@ export default function LoveLetter() {
                 </p>
 
                 <p className="pt-3">
-                  — Rizky
+                  — Adit
                 </p>
               </div>
 

@@ -18,6 +18,13 @@
 
 html {
   scroll-behavior: smooth;
+  /* Fix iOS momentum scrolling */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Fix mobile 100vh issue */
+@supports (height: 100dvh) {
+  .min-h-screen { min-height: 100dvh; }
 }
 
 body {

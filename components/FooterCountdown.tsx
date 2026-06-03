@@ -114,7 +114,7 @@ export default function FooterCountdown() {
 
         <div className="space-y-1.5">
           <p className="text-white/70 text-sm font-medium">
-            Dibuat oleh Rizky Aditya dengan penuh rasa cinta.
+            Dibuat oleh Adit dengan penuh rasa cinta.
           </p>
           <p className="text-white/35 text-xs">
             Depok ↔ Brebes · 314 km · Sejak 22 April 2025

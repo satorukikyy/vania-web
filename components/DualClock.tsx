@@ -106,7 +106,7 @@ export default function DualClock() {
           transition={{ delay: 0.15 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-6 md:gap-12"
         >
-          <AnalogClock label="Rizky — Depok" sublabel="lagi mikirin kamu" />
+          <AnalogClock label="Adit — Depok" sublabel="lagi mikirin kamu" />
 
           <div className="flex flex-col items-center gap-2 py-4">
             <motion.div

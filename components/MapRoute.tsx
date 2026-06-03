@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useMotionValue, animate } from 'framer-motion'
 
 const CITIES = [
-  { x: 148, y: 162, name: 'Depok', desc: 'Start — Rizky di sini', icon: '🏠' },
+  { x: 148, y: 162, name: 'Depok', desc: 'Start — Adit di sini', icon: '🏠' },
   { x: 215, y: 150, name: 'Cikampek', desc: 'Tol Jakarta–Cikampek', icon: '🛣️' },
   { x: 318, y: 128, name: 'Cirebon', desc: 'Tol Cipali, separuh jalan', icon: '⛽' },
   { x: 354, y: 118, name: 'Brebes', desc: 'Brebes! Hampir nyampe...', icon: '📍' },
@@ -19,6 +19,7 @@ export default function MapRoute() {
   const [cityIdx, setCityIdx] = useState(0)
   const [arrived, setArrived] = useState(false)
   const [progress, setProgress] = useState(0)
+  const [confetti, setConfetti] = useState(false)
   const cancelled = useRef(false)
 
   useEffect(() => {
@@ -38,8 +39,10 @@ export default function MapRoute() {
           if (cancelled.current) return
           if (i === CITIES.length - 1) {
             setArrived(true)
+            setConfetti(true)
             await new Promise(r => setTimeout(r, 3200))
             setArrived(false)
+            setConfetti(false)
           } else {
             await new Promise(r => setTimeout(r, 350))
           }
@@ -60,8 +63,32 @@ export default function MapRoute() {
   const city = CITIES[cityIdx]
   const moving = cityIdx > 0 && !arrived
 
+  const CONFETTI_ITEMS = confetti
+    ? Array.from({ length: 18 }, (_, i) => ({
+        id: i,
+        emoji: ['🩷','✨','🌸','💕','🎉','⭐'][i % 6],
+        left: `${Math.random() * 90 + 5}%`,
+        delay: `${Math.random() * 0.4}s`,
+        dur: `${Math.random() * 0.6 + 0.8}s`,
+      }))
+    : []
+
   return (
-    <section className="py-20 px-4 md:px-6" style={{ background: 'linear-gradient(180deg, #FFE4EC 0%, #FFF5F7 100%)' }}>
+    <section className="py-20 px-4 md:px-6 relative overflow-hidden" style={{ background: 'linear-gradient(180deg, #FFE4EC 0%, #FFF5F7 100%)' }}>
+      {/* Confetti burst */}
+      {CONFETTI_ITEMS.map(c => (
+        <span key={c.id} className="pointer-events-none select-none absolute top-0 text-lg"
+          style={{ left: c.left, animationDelay: c.delay, animationDuration: c.dur,
+            animation: `confetti-fall ${c.dur} ${c.delay} ease-in forwards`, zIndex: 20 }}>
+          {c.emoji}
+        </span>
+      ))}
+      <style>{`
+        @keyframes confetti-fall {
+          0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+          100% { transform: translateY(200px) rotate(360deg); opacity: 0; }
+        }
+      `}</style>
       <div className="max-w-3xl mx-auto">
         <motion.div
           className="text-center mb-8"
@@ -162,7 +189,7 @@ export default function MapRoute() {
                 </g>
               ))}
 
-              {/* Rizky tiny figure (at Depok) */}
+              {/* Adit tiny figure (at Depok) */}
               <g transform="translate(132, 148)" opacity="0.9">
                 <circle cx="0" cy="-8" r="5" fill="#FDBCB4" />
                 <rect x="-4" y="-3" width="8" height="9" rx="2" fill="#4D8DFF" />

@@ -71,7 +71,7 @@ export default function LoadingScreen({ onDone }: { onDone: () => void }) {
             className="text-sm mb-10 font-medium"
             style={{ color: '#C2185B', opacity: 0.7 }}
           >
-            dari Rizky
+            dari Adit
           </motion.p>
 
           <div className="w-64 bg-white/50 rounded-full h-1.5 overflow-hidden mb-5">
