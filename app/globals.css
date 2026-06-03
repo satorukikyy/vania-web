@@ -113,15 +113,17 @@ body {
 
 .polaroid {
   background: white;
-  padding: 12px 12px 40px 12px;
-  box-shadow: 0 4px 20px rgba(255, 77, 141, 0.2), 0 10px 40px rgba(0,0,0,0.1);
+  padding: 10px 10px 36px 10px;
+  box-shadow: 0 4px 24px rgba(255, 77, 141, 0.18), 0 8px 32px rgba(0,0,0,0.10);
   transform-origin: center;
-  transition: transform 0.3s ease;
+  will-change: transform;
+  position: relative;
 }
 
-.polaroid:hover {
-  transform: rotate(0deg) scale(1.05) !important;
-  z-index: 10;
+@media (min-width: 640px) {
+  .polaroid {
+    padding: 12px 12px 40px 12px;
+  }
 }
 
 .envelope {
