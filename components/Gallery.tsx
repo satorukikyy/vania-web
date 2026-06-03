@@ -18,7 +18,7 @@ const vaniaPhotos: Photo[] = [
 ]
 
 const aditPhotos: Photo[] = [
-  { src: '/photos/adit1.jpeg', caption: 'mirror selfie di rumah', rotate: -2.5, alt: 'Adit 1' },
+  { src: '/photos/adit1.jpeg', caption: 'selfie di cafe', rotate: -2.5, alt: 'Adit 1' },
   { src: '/photos/adit2.jpeg', caption: 'close up wkwk', rotate: 2, alt: 'Adit 2' },
   { src: '/photos/adit3.jpeg', caption: 'di commuterline, lagi kangen', rotate: -1.5, alt: 'Adit 3' },
 ]

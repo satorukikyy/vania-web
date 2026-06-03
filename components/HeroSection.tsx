@@ -18,22 +18,24 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-6"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-5 sm:px-6"
       style={{ background: 'linear-gradient(160deg, #FFF5F7 0%, #FFE4EC 45%, #FFD6E4 100%)' }}
     >
-      {/* Parallax blobs */}
-      <motion.div className="absolute rounded-full blur-3xl pointer-events-none"
-        style={{ width: 500, height: 500, background: 'rgba(255,77,141,0.10)', top: '0%', left: '-8%' }}
-        animate={{ x: mousePos.x * -28, y: mousePos.y * -18 }}
+      {/* Parallax blobs — capped size so they don't overflow on mobile */}
+      <motion.div
+        className="absolute rounded-full blur-3xl pointer-events-none"
+        style={{ width: 'min(500px, 80vw)', height: 'min(500px, 80vw)', background: 'rgba(255,77,141,0.10)', top: '0%', left: '-10%' }}
+        animate={{ x: mousePos.x * -24, y: mousePos.y * -16 }}
         transition={{ type: 'spring', stiffness: 25, damping: 20 }}
       />
-      <motion.div className="absolute rounded-full blur-3xl pointer-events-none"
-        style={{ width: 380, height: 380, background: 'rgba(233,30,140,0.07)', bottom: '5%', right: '-5%' }}
-        animate={{ x: mousePos.x * 20, y: mousePos.y * 14 }}
+      <motion.div
+        className="absolute rounded-full blur-3xl pointer-events-none"
+        style={{ width: 'min(380px, 70vw)', height: 'min(380px, 70vw)', background: 'rgba(233,30,140,0.07)', bottom: '5%', right: '-8%' }}
+        animate={{ x: mousePos.x * 18, y: mousePos.y * 12 }}
         transition={{ type: 'spring', stiffness: 25, damping: 20 }}
       />
 
-      {/* Floating decorative hearts */}
+      {/* Floating hearts */}
       {[
         { emoji: '🩷', left: '8%', top: '18%', delay: 0 },
         { emoji: '✨', left: '88%', top: '22%', delay: 0.8 },
@@ -43,7 +45,7 @@ export default function HeroSection() {
       ].map((h, i) => (
         <motion.span
           key={i}
-          className="absolute text-xl select-none pointer-events-none"
+          className="absolute text-base sm:text-xl select-none pointer-events-none"
           style={{ left: h.left, top: h.top, opacity: 0.18 }}
           animate={{ y: [0, -22, 0], rotate: [-8, 8, -8] }}
           transition={{ duration: 4 + i * 0.4, repeat: Infinity, delay: h.delay }}
@@ -58,7 +60,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold mb-8"
+          className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold mb-6 sm:mb-8"
           style={{ background: 'rgba(255,77,141,0.08)', color: '#E91E8C', border: '1px solid rgba(255,77,141,0.18)' }}
         >
           <span>Depok</span>
@@ -73,7 +75,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, type: 'spring', stiffness: 65 }}
-          className="text-5xl sm:text-6xl md:text-7xl font-semibold leading-tight mb-5"
+          className="text-4xl sm:text-5xl md:text-7xl font-semibold leading-tight mb-4 sm:mb-5"
           style={{ fontFamily: 'var(--font-playfair)', color: '#C2185B', fontStyle: 'italic' }}
         >
           Hai, Vanya.
@@ -83,7 +85,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.38 }}
-          className="text-base md:text-lg font-medium mb-6 max-w-md leading-relaxed"
+          className="text-sm sm:text-base md:text-lg font-medium mb-6 max-w-sm sm:max-w-md leading-relaxed"
           style={{ color: '#8B3252', opacity: 0.82 }}
         >
           Adit bikin ini khusus buat kamu. Karena beberapa hal lebih gampang diungkapin lewat sesuatu yang bisa kamu buka kapan saja.
@@ -94,7 +96,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.52 }}
-          className="flex items-center gap-5 mb-14"
+          className="flex items-center gap-3 sm:gap-5 mb-12 sm:mb-14"
         >
           {[
             { value: '314 km', label: 'jarak kita' },
@@ -102,7 +104,7 @@ export default function HeroSection() {
             { value: 'Apr 2025', label: 'awal cerita' },
           ].map((s, i) => (
             <div key={i} className="text-center">
-              <p className="font-bold text-base md:text-lg" style={{ color: s.label ? '#E91E8C' : undefined, fontSize: s.label === '' ? 22 : undefined }}>
+              <p className="font-bold text-sm sm:text-base md:text-lg" style={{ color: s.label ? '#E91E8C' : undefined, fontSize: s.label === '' ? 20 : undefined }}>
                 {s.value}
               </p>
               {s.label && <p className="text-xs font-medium mt-0.5" style={{ color: '#C2185B', opacity: 0.55 }}>{s.label}</p>}
@@ -120,7 +122,7 @@ export default function HeroSection() {
           <motion.div
             animate={{ y: [0, 7, 0] }}
             transition={{ duration: 1.6, repeat: Infinity }}
-            style={{ color: '#FFB7C5', fontSize: 20 }}
+            style={{ color: '#FFB7C5', fontSize: 18 }}
           >
             ↓
           </motion.div>

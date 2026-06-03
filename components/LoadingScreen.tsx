@@ -41,14 +41,14 @@ export default function LoadingScreen({ onDone }: { onDone: () => void }) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.6 }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center px-6"
           style={{ background: 'linear-gradient(135deg, #FFF5F7 0%, #FFE4EC 60%, #FFB7C5 100%)' }}
         >
           <motion.div
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: 'spring', duration: 0.7 }}
-            className="text-6xl mb-8 select-none"
+            className="text-5xl sm:text-6xl mb-6 sm:mb-8 select-none"
             style={{ animation: 'heartbeat 1.8s ease-in-out infinite' }}
           >
             🩷
@@ -58,7 +58,7 @@ export default function LoadingScreen({ onDone }: { onDone: () => void }) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25 }}
-            className="text-2xl md:text-3xl font-semibold mb-1 text-center px-6"
+            className="text-xl sm:text-2xl md:text-3xl font-semibold mb-1 text-center"
             style={{ fontFamily: 'var(--font-playfair)', color: '#E91E8C', fontStyle: 'italic' }}
           >
             Untuk Vanya
@@ -68,13 +68,13 @@ export default function LoadingScreen({ onDone }: { onDone: () => void }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className="text-sm mb-10 font-medium"
+            className="text-xs sm:text-sm mb-8 sm:mb-10 font-medium"
             style={{ color: '#C2185B', opacity: 0.7 }}
           >
             dari Adit
           </motion.p>
 
-          <div className="w-64 bg-white/50 rounded-full h-1.5 overflow-hidden mb-5">
+          <div className="w-48 sm:w-64 bg-white/50 rounded-full h-1.5 overflow-hidden mb-4">
             <motion.div
               className="h-full rounded-full loading-bar"
               animate={{ width: `${progress}%` }}
