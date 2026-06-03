@@ -18,98 +18,78 @@ function getTimeDiff() {
 function TimeBox({ value, label }: { value: number; label: string }) {
   return (
     <motion.div
-      className="flex flex-col items-center glass-card rounded-2xl p-4 md:p-6 min-w-[70px] md:min-w-[90px]"
-      whileHover={{ scale: 1.05, y: -4 }}
+      className="flex flex-col items-center glass-card rounded-2xl px-4 py-5 min-w-[72px] md:min-w-[88px]"
+      whileHover={{ y: -3 }}
+      transition={{ type: 'spring', stiffness: 200 }}
     >
       <motion.span
         key={value}
-        initial={{ y: -10, opacity: 0 }}
+        initial={{ y: -8, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        className="text-3xl md:text-5xl font-black"
-        style={{ color: '#FF4D8D', fontVariantNumeric: 'tabular-nums' }}
+        transition={{ duration: 0.2 }}
+        className="text-3xl md:text-4xl font-bold tabular-nums"
+        style={{ color: '#E91E8C' }}
       >
         {String(value).padStart(2, '0')}
       </motion.span>
-      <span className="text-xs font-bold mt-1" style={{ color: '#C2185B' }}>{label}</span>
+      <span className="text-xs font-medium mt-1.5" style={{ color: '#C2185B', opacity: 0.7 }}>{label}</span>
     </motion.div>
   )
 }
 
-const funFacts = [
-  'Lumayan lama untuk bilang ini serius 😤',
-  'Cukup lama buat hafal suara ketawa kamu 🥺',
-  'Udah lebih dari cukup buat nyantumin kamu di hati 💕',
-  'Terlalu lama buat gak kangen tiap hari 😭',
-]
-
 export default function LoveTimer() {
   const [time, setTime] = useState(getTimeDiff())
-  const [factIdx, setFactIdx] = useState(0)
 
   useEffect(() => {
     const t = setInterval(() => setTime(getTimeDiff()), 1000)
     return () => clearInterval(t)
   }, [])
 
-  useEffect(() => {
-    const t = setInterval(() => setFactIdx(i => (i + 1) % funFacts.length), 4000)
-    return () => clearInterval(t)
-  }, [])
-
   return (
-    <section className="py-20 px-6 relative overflow-hidden" style={{ background: 'linear-gradient(180deg, #FFE4EC 0%, #FFF5F7 100%)' }}>
-      <div className="max-w-3xl mx-auto text-center">
+    <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg, #FFE4EC 0%, #FFF5F7 100%)' }}>
+      <div className="max-w-2xl mx-auto text-center">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
-          <div className="text-5xl mb-4 heartbeat inline-block">⏰</div>
-          <h2 className="text-3xl md:text-4xl font-black mb-2" style={{ fontFamily: 'var(--font-pacifico)', color: '#FF4D8D' }}>
-            Udah Berapa Lama?
+          <p className="text-xs font-semibold tracking-widest uppercase mb-4" style={{ color: '#E91E8C', opacity: 0.6 }}>
+            Sejak 22 April 2025
+          </p>
+          <h2 className="text-3xl md:text-4xl font-semibold mb-3" style={{ fontFamily: 'var(--font-playfair)', color: '#C2185B', fontStyle: 'italic' }}>
+            Sudah Sejauh Ini
           </h2>
-          <p className="text-sm font-semibold mb-8" style={{ color: '#C2185B' }}>
-            Sejak 22 April 2025, kita udah jalan...
+          <p className="text-sm font-medium mb-12 max-w-sm mx-auto leading-relaxed" style={{ color: '#8B3252', opacity: 0.75 }}>
+            Waktu terus jalan. Dan kita masih di sini.
           </p>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="flex flex-wrap justify-center gap-3 md:gap-4 mb-8"
+          transition={{ delay: 0.15 }}
+          className="flex flex-wrap justify-center gap-3 md:gap-4"
         >
           <TimeBox value={time.days} label="hari" />
-          <div className="flex items-center text-2xl font-black" style={{ color: '#FF4D8D' }}>:</div>
+          <div className="flex items-center font-bold text-xl" style={{ color: '#FFB7C5' }}>:</div>
           <TimeBox value={time.hours} label="jam" />
-          <div className="flex items-center text-2xl font-black" style={{ color: '#FF4D8D' }}>:</div>
+          <div className="flex items-center font-bold text-xl" style={{ color: '#FFB7C5' }}>:</div>
           <TimeBox value={time.minutes} label="menit" />
-          <div className="flex items-center text-2xl font-black" style={{ color: '#FF4D8D' }}>:</div>
+          <div className="flex items-center font-bold text-xl" style={{ color: '#FFB7C5' }}>:</div>
           <TimeBox value={time.seconds} label="detik" />
-        </motion.div>
-
-        <motion.div
-          key={factIdx}
-          initial={{ opacity: 0, y: 5 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          className="glass-card rounded-2xl px-6 py-4 inline-block"
-        >
-          <p className="text-base font-bold" style={{ color: '#E91E8C' }}>
-            {funFacts[factIdx]}
-          </p>
         </motion.div>
 
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-          className="mt-6 text-xs font-semibold text-pink-400"
+          transition={{ delay: 0.4 }}
+          className="mt-10 text-sm font-medium"
+          style={{ color: '#C2185B', opacity: 0.6 }}
         >
-          * timer ini jalan terus bahkan pas kamu lagi tidur 🤓
+          Dan masih terus nambah. 🩷
         </motion.p>
       </div>
     </section>

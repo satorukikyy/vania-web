@@ -4,11 +4,10 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const loadingSteps = [
-  'Nyalain mode bucin...',
-  'Menghitung jarak 314 km...',
-  'Menyiapkan rasa kangen...',
-  'Mengkalkulasi betapa kangennya...',
-  'Siap! Semoga gak nangis ya 🥹',
+  'Menyiapkan sesuatu buat kamu...',
+  'Menghitung 314 km...',
+  'Hampir siap...',
+  'Ini buat kamu, Vanya. 🩷',
 ]
 
 export default function LoadingScreen({ onDone }: { onDone: () => void }) {
@@ -26,12 +25,12 @@ export default function LoadingScreen({ onDone }: { onDone: () => void }) {
           clearInterval(interval)
           setTimeout(() => {
             setVisible(false)
-            setTimeout(onDone, 700)
-          }, 600)
+            setTimeout(onDone, 600)
+          }, 500)
         }
         return Math.min(next, 100)
       })
-    }, 40)
+    }, 38)
     return () => clearInterval(interval)
   }, [onDone])
 
@@ -40,51 +39,27 @@ export default function LoadingScreen({ onDone }: { onDone: () => void }) {
       {visible && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.7 }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-pink-50 via-pink-100 to-pink-200"
-          style={{ background: 'linear-gradient(135deg, #FFF5F7 0%, #FFE4EC 50%, #FFB7C5 100%)' }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.6 }}
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center"
+          style={{ background: 'linear-gradient(135deg, #FFF5F7 0%, #FFE4EC 60%, #FFB7C5 100%)' }}
         >
-          {/* Floating hearts background */}
-          {[...Array(8)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute text-4xl select-none"
-              style={{
-                left: `${10 + i * 12}%`,
-                top: `${15 + (i % 3) * 25}%`,
-                opacity: 0.12,
-              }}
-              animate={{
-                y: [0, -20, 0],
-                rotate: [-5, 5, -5],
-              }}
-              transition={{
-                duration: 3 + i * 0.3,
-                repeat: Infinity,
-                delay: i * 0.4,
-              }}
-            >
-              💗
-            </motion.div>
-          ))}
-
           <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: 'spring', duration: 0.6 }}
-            className="text-7xl mb-6 select-none"
-            style={{ animation: 'heartbeat 1.5s ease-in-out infinite' }}
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: 'spring', duration: 0.7 }}
+            className="text-6xl mb-8 select-none"
+            style={{ animation: 'heartbeat 1.8s ease-in-out infinite' }}
           >
-            💕
+            🩷
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-3xl font-bold mb-2 text-center px-4"
-            style={{ fontFamily: 'var(--font-pacifico)', color: '#FF4D8D' }}
+            transition={{ delay: 0.25 }}
+            className="text-2xl md:text-3xl font-semibold mb-1 text-center px-6"
+            style={{ fontFamily: 'var(--font-playfair)', color: '#E91E8C', fontStyle: 'italic' }}
           >
             Untuk Vanya
           </motion.h1>
@@ -93,13 +68,13 @@ export default function LoadingScreen({ onDone }: { onDone: () => void }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className="text-sm mb-8 text-pink-400 font-semibold"
+            className="text-sm mb-10 font-medium"
+            style={{ color: '#C2185B', opacity: 0.7 }}
           >
-            dari Rizky, dengan sepenuh hati 🥺
+            dari Rizky
           </motion.p>
 
-          {/* Loading bar */}
-          <div className="w-72 bg-white/60 rounded-full h-3 overflow-hidden shadow-inner mb-4">
+          <div className="w-64 bg-white/50 rounded-full h-1.5 overflow-hidden mb-5">
             <motion.div
               className="h-full rounded-full loading-bar"
               animate={{ width: `${progress}%` }}
@@ -109,16 +84,13 @@ export default function LoadingScreen({ onDone }: { onDone: () => void }) {
 
           <motion.p
             key={stepIndex}
-            initial={{ opacity: 0, y: 5 }}
+            initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="text-sm font-semibold"
-            style={{ color: '#E91E8C' }}
+            className="text-xs font-medium"
+            style={{ color: '#E91E8C', opacity: 0.8 }}
           >
             {loadingSteps[stepIndex]}
           </motion.p>
-
-          <p className="text-xs mt-2 text-pink-300 font-medium">{progress}%</p>
         </motion.div>
       )}
     </AnimatePresence>

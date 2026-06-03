@@ -1,17 +1,18 @@
 import type { Metadata } from 'next'
-import { Nunito, Pacifico } from 'next/font/google'
+import { Plus_Jakarta_Sans, Playfair_Display } from 'next/font/google'
 import './globals.css'
 
-const nunito = Nunito({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-nunito',
-  weight: ['400', '600', '700', '800', '900'],
+  variable: '--font-jakarta',
+  weight: ['400', '500', '600', '700', '800'],
 })
 
-const pacifico = Pacifico({
+const playfair = Playfair_Display({
   subsets: ['latin'],
-  variable: '--font-pacifico',
-  weight: '400',
+  variable: '--font-playfair',
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
 })
 
 export const metadata: Metadata = {
@@ -30,11 +31,11 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="id" className={`${nunito.variable} ${pacifico.variable}`}>
+    <html lang="id" className={`${jakarta.variable} ${playfair.variable}`}>
       <head>
         <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💕</text></svg>" />
       </head>
-      <body className="font-nunito">{children}</body>
+      <body className="font-jakarta">{children}</body>
     </html>
   )
 }

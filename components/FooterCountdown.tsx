@@ -3,8 +3,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 
-// Ganti tanggal ini dengan tanggal ketemu berikutnya!
-const NEXT_MEETUP = new Date('2026-07-01T00:00:00')
+const NEXT_MEETUP = new Date('2026-11-18T00:00:00')
 
 function getCountdown() {
   const now = new Date()
@@ -29,109 +28,96 @@ export default function FooterCountdown() {
 
   return (
     <footer
-      className="py-16 px-6 text-center relative overflow-hidden"
-      style={{ background: 'linear-gradient(160deg, #FF4D8D 0%, #E91E8C 50%, #C2185B 100%)' }}
+      className="py-20 px-6 text-center relative overflow-hidden"
+      style={{ background: 'linear-gradient(160deg, #FF4D8D 0%, #E91E8C 55%, #C2185B 100%)' }}
     >
-      {/* Background hearts */}
-      {[...Array(10)].map((_, i) => (
+      {/* Soft texture */}
+      {[...Array(6)].map((_, i) => (
         <motion.div
           key={i}
-          className="absolute text-white select-none pointer-events-none"
+          className="absolute rounded-full pointer-events-none"
           style={{
-            left: `${i * 10 + 3}%`,
-            top: `${20 + (i % 3) * 25}%`,
-            opacity: 0.08,
-            fontSize: 30 + i * 5,
+            width: 200 + i * 60,
+            height: 200 + i * 60,
+            background: 'rgba(255,255,255,0.04)',
+            left: `${i * 18 - 10}%`,
+            top: `${-20 + (i % 2) * 40}%`,
           }}
-          animate={{ y: [0, -20, 0], rotate: [-10, 10, -10] }}
-          transition={{ duration: 4 + i * 0.5, repeat: Infinity, delay: i * 0.3 }}
-        >
-          💕
-        </motion.div>
+          animate={{ scale: [1, 1.08, 1], rotate: [0, 5, 0] }}
+          transition={{ duration: 8 + i * 2, repeat: Infinity, delay: i }}
+        />
       ))}
 
-      <div className="relative z-10">
+      <div className="relative z-10 max-w-2xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <motion.div
-            animate={{ scale: [1, 1.2, 1] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="text-5xl mb-4 inline-block"
+          <p className="text-xs font-semibold tracking-widest uppercase mb-5 text-white/50">
+            Kapan ketemu
+          </p>
+          <h2
+            className="text-3xl md:text-4xl font-semibold mb-3 text-white"
+            style={{ fontFamily: 'var(--font-playfair)', fontStyle: 'italic' }}
           >
-            💕
-          </motion.div>
-
-          <h2 className="text-3xl md:text-4xl font-black mb-2 text-white" style={{ fontFamily: 'var(--font-pacifico)' }}>
-            Kapan Ketemu Lagi?
+            18 November 2026
           </h2>
-          <p className="text-sm font-semibold mb-8 text-pink-200">
-            Countdown ke pertemuan berikutnya — update tanggalnya ya Rizky! 📅
+          <p className="text-sm font-medium mb-10 text-white/60">
+            Lagi nunggu hari itu.
           </p>
         </motion.div>
 
         {cd.past ? (
-          <motion.div
+          <motion.p
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
-            className="text-2xl font-black text-white mb-8"
+            className="text-xl font-semibold text-white mb-10"
           >
-            🎉 Hari ini kita ketemu! Selamat ya!! 🎉
-          </motion.div>
+            Hari ini. Akhirnya. 🩷
+          </motion.p>
         ) : (
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="flex flex-wrap justify-center gap-3 md:gap-4 mb-8"
+            transition={{ delay: 0.15 }}
+            className="flex flex-wrap justify-center gap-3 mb-10"
           >
             {[
-              { value: cd.days, label: 'hari lagi' },
+              { value: cd.days, label: 'hari' },
               { value: cd.hours, label: 'jam' },
               { value: cd.minutes, label: 'menit' },
               { value: cd.seconds, label: 'detik' },
             ].map(({ value, label }) => (
               <div
                 key={label}
-                className="flex flex-col items-center rounded-2xl px-5 py-4"
-                style={{ background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(10px)' }}
+                className="flex flex-col items-center rounded-xl px-5 py-4 min-w-[72px]"
+                style={{ background: 'rgba(255,255,255,0.12)', backdropFilter: 'blur(10px)' }}
               >
                 <motion.span
                   key={value}
-                  initial={{ y: -8, opacity: 0 }}
+                  initial={{ y: -6, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  className="text-4xl md:text-5xl font-black text-white"
+                  className="text-3xl md:text-4xl font-bold text-white tabular-nums"
                 >
                   {String(value).padStart(2, '0')}
                 </motion.span>
-                <span className="text-xs font-bold text-pink-200 mt-1">{label}</span>
+                <span className="text-xs font-medium text-white/55 mt-1">{label}</span>
               </div>
             ))}
           </motion.div>
         )}
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-          className="text-base font-bold text-pink-100 mb-2"
-        >
-          ...sampai aku bisa gangguin kamu langsung. 😤
-        </motion.p>
+        {/* Divider */}
+        <div className="w-16 h-px bg-white/20 mx-auto mb-10" />
 
-        <div className="mt-12 pt-8 border-t border-white/20">
-          <p className="text-white/80 text-sm font-semibold">
-            Dibuat dengan 💕 oleh Rizky Aditya untuk Vanya
+        <div className="space-y-1.5">
+          <p className="text-white/70 text-sm font-medium">
+            Dibuat oleh Rizky Aditya dengan penuh rasa cinta.
           </p>
-          <p className="text-white/50 text-xs mt-2">
+          <p className="text-white/35 text-xs">
             Depok ↔ Brebes · 314 km · Sejak 22 April 2025
-          </p>
-          <p className="text-white/40 text-xs mt-1">
-            website ini sengaja lebay. itu fitur, bukan bug. 🐛
           </p>
         </div>
       </div>

@@ -4,131 +4,126 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const reasons = [
-  'Karena kamu masih bales chat aku jam 2 pagi.',
-  'Karena suara kamu bikin aku tenang. Aneh tapi nyata.',
-  'Karena kamu jujur, bahkan waktu jujurnya gak enak didengernya.',
-  'Karena kamu tulus. Dan itu langka banget.',
-  'Karena 314 km itu gak pernah kerasa jauh kalau lagi ngobrol sama kamu.',
-  'Karena cara kamu ketawa itu bikin aku mau denger terus.',
-  'Karena kamu Vanya. Dan itu udah cukup.',
-  'Karena kamu selalu ada, walau cuma lewat layar.',
-  'Karena kamu ngebuat hal-hal biasa jadi terasa spesial.',
-  'Karena kamu sabar sama semua drama yang aku bawa. 🙏',
-  'Karena kamu selalu inget hal-hal kecil yang aku ceritain.',
-  'Karena kamu, Faniatun Wahyu Ningsih, itu luar biasa.',
+  'Nggak tau kenapa, tapi chat dari kamu selalu bikin hari lebih ringan.',
+  'Kamu tipe orang yang dengerin, bukan cuma nunggu giliran ngomong.',
+  '314 km itu jauh. Tapi entah kenapa kamu selalu kerasa deket.',
+  'Kamu jujur. Bahkan waktu jujurnya susah. Dan itu langka.',
+  'Ada hal-hal yang cuma bisa aku ceritain ke kamu. Nggak tau mulai kapan.',
+  'Kamu nggak pernah minta jadi sempurna. Dan itu yang paling bikin nyaman.',
+  'Kamu inget hal-hal kecil yang aku ceritain. Itu nggak pernah aku anggap biasa.',
+  'Ada sesuatu di cara kamu ngomong yang bikin aku pengen dengerin terus.',
+  'Kamu ngebuat hal-hal kecil jadi punya makna. Seriously.',
+  'Gak banyak orang yang bikin aku nyaman kayak kamu. Itu fakta.',
+  'Kamu Vanya. Dan somehow itu udah jadi alasan yang cukup.',
+  'Simply — kamu orang yang baik. Dan itu hal yang paling susah dicari.',
 ]
 
 export default function WhyILikeYou() {
   const [index, setIndex] = useState(0)
-  const [flipping, setFlipping] = useState(false)
   const [direction, setDirection] = useState(1)
 
-  const next = () => {
-    if (flipping) return
-    setFlipping(true)
-    setDirection(1)
-    setTimeout(() => {
-      setIndex(i => (i + 1) % reasons.length)
-      setFlipping(false)
-    }, 300)
+  const goTo = (i: number) => {
+    setDirection(i > index ? 1 : -1)
+    setIndex(i)
   }
 
-  const prev = () => {
-    if (flipping) return
-    setFlipping(true)
-    setDirection(-1)
-    setTimeout(() => {
-      setIndex(i => (i - 1 + reasons.length) % reasons.length)
-      setFlipping(false)
-    }, 300)
-  }
+  const next = () => goTo((index + 1) % reasons.length)
+  const prev = () => goTo((index - 1 + reasons.length) % reasons.length)
 
   return (
     <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg, #FFF5F7 0%, #FFE4EC 100%)' }}>
-      <div className="max-w-2xl mx-auto text-center">
+      <div className="max-w-xl mx-auto text-center">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <div className="text-5xl mb-4">🎴</div>
-          <h2 className="text-3xl md:text-4xl font-black mb-2" style={{ fontFamily: 'var(--font-pacifico)', color: '#FF4D8D' }}>
-            Kenapa Aku Suka Kamu
+          <p className="text-xs font-semibold tracking-widest uppercase mb-4" style={{ color: '#E91E8C', opacity: 0.6 }}>
+            {reasons.length} alasan
+          </p>
+          <h2 className="text-3xl md:text-4xl font-semibold mb-3" style={{ fontFamily: 'var(--font-playfair)', color: '#C2185B', fontStyle: 'italic' }}>
+            Kenapa Kamu
           </h2>
-          <p className="text-sm font-semibold mb-10" style={{ color: '#C2185B' }}>
-            Klik kartunya — ada {reasons.length} alasan yang Rizky tulis buat kamu. 🥺
+          <p className="text-sm font-medium mb-12 max-w-sm mx-auto leading-relaxed" style={{ color: '#8B3252', opacity: 0.75 }}>
+            Yang Rizky tulis, pas lagi jujur.
           </p>
         </motion.div>
 
         {/* Card */}
-        <div className="relative flex items-center justify-center gap-4">
+        <div className="flex items-center gap-3 md:gap-5">
           <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.92 }}
             onClick={prev}
-            className="w-10 h-10 rounded-full flex items-center justify-center font-black text-white shadow-lg flex-shrink-0"
-            style={{ background: '#FFB7C5' }}
+            className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 font-semibold text-sm"
+            style={{ background: 'rgba(255,183,197,0.4)', color: '#E91E8C', border: '1px solid rgba(255,183,197,0.6)' }}
           >
             ←
           </motion.button>
 
-          <div className="relative w-full" style={{ perspective: 800 }}>
-            <AnimatePresence mode="wait">
+          <div className="flex-1 relative overflow-hidden" style={{ minHeight: 180 }}>
+            <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={index}
-                initial={{ rotateY: direction * 90, opacity: 0 }}
-                animate={{ rotateY: 0, opacity: 1 }}
-                exit={{ rotateY: direction * -90, opacity: 0 }}
-                transition={{ duration: 0.35, ease: 'easeInOut' }}
-                className="glass-card rounded-3xl p-8 md:p-10 pink-glow cursor-pointer select-none"
+                custom={direction}
+                variants={{
+                  enter: (d: number) => ({ x: d * 40, opacity: 0 }),
+                  center: { x: 0, opacity: 1 },
+                  exit: (d: number) => ({ x: d * -40, opacity: 0 }),
+                }}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.28, ease: 'easeInOut' }}
+                className="glass-card rounded-2xl p-7 md:p-8 text-left cursor-pointer"
                 onClick={next}
-                style={{ minHeight: 200 }}
               >
-                {/* Card number */}
-                <div className="flex justify-between items-center mb-6">
-                  <span className="text-xs font-bold text-pink-300">#{index + 1} dari {reasons.length}</span>
-                  <motion.span
-                    animate={{ rotate: [0, -10, 10, 0] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    className="text-2xl"
+                <div className="flex justify-between items-start mb-5">
+                  <span
+                    className="text-xs font-semibold px-2.5 py-1 rounded-full"
+                    style={{ background: 'rgba(255,77,141,0.1)', color: '#E91E8C' }}
                   >
-                    💌
-                  </motion.span>
+                    {index + 1} / {reasons.length}
+                  </span>
+                  <span className="text-lg select-none">🩷</span>
                 </div>
 
-                <p className="text-lg md:text-xl font-bold leading-relaxed" style={{ color: '#C2185B' }}>
+                <p
+                  className="text-base md:text-lg font-medium leading-relaxed"
+                  style={{ color: '#4a1530', lineHeight: 1.65 }}
+                >
                   {reasons[index]}
                 </p>
 
-                <p className="mt-6 text-xs text-pink-300 font-semibold">
-                  klik untuk alasan berikutnya →
+                <p className="mt-6 text-xs font-medium" style={{ color: '#C2185B', opacity: 0.45 }}>
+                  klik untuk lanjut →
                 </p>
               </motion.div>
             </AnimatePresence>
           </div>
 
           <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.92 }}
             onClick={next}
-            className="w-10 h-10 rounded-full flex items-center justify-center font-black text-white shadow-lg flex-shrink-0"
-            style={{ background: '#FF4D8D' }}
+            className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 font-semibold text-sm text-white"
+            style={{ background: 'linear-gradient(135deg, #FF4D8D, #E91E8C)' }}
           >
             →
           </motion.button>
         </div>
 
-        {/* Dots indicator */}
+        {/* Dots */}
         <div className="flex justify-center gap-1.5 mt-6">
           {reasons.map((_, i) => (
             <button
               key={i}
-              onClick={() => { setDirection(i > index ? 1 : -1); setIndex(i) }}
+              onClick={() => goTo(i)}
               className="rounded-full transition-all duration-300"
               style={{
-                width: i === index ? 20 : 6,
-                height: 6,
-                background: i === index ? '#FF4D8D' : '#FFB7C5',
+                width: i === index ? 18 : 5,
+                height: 5,
+                background: i === index ? '#FF4D8D' : 'rgba(255,183,197,0.6)',
               }}
             />
           ))}

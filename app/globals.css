@@ -23,8 +23,10 @@ html {
 body {
   background-color: var(--pink-cream);
   color: #4a1530;
-  font-family: var(--font-nunito), sans-serif;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {

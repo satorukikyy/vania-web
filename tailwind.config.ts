@@ -19,8 +19,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        pacifico: ['var(--font-pacifico)'],
-        nunito: ['var(--font-nunito)'],
+        playfair: ['var(--font-playfair)', 'Georgia', 'serif'],
+        jakarta: ['var(--font-jakarta)', 'system-ui', 'sans-serif'],
       },
       animation: {
         'float': 'float 3s ease-in-out infinite',
